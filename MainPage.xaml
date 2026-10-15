@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:PlkControl.Controls"
+             x:Class="PlkControl.MainPage"
+             BackgroundColor="#141519">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto,Auto"
+          RowSpacing="0"
+          Padding="0">
+
+        <!-- 1. Логотип -->
+        <Grid Grid.Row="0"
+              Margin="0,40,0,0"
+              ColumnDefinitions="*,Auto,*"
+              VerticalOptions="Start">
+            <Border Grid.Column="1"
+                    WidthRequest="100"
+                    HeightRequest="100"
+                    StrokeShape="RoundRectangle 50"
+                    Stroke="Transparent"
+                    StrokeThickness="0"
+                    BackgroundColor="Transparent"
+                    HorizontalOptions="Center">
+                <Grid WidthRequest="100" HeightRequest="100">
+                    <Image Source="logo.png"
+                           WidthRequest="80"
+                           HeightRequest="80"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           Aspect="AspectFit" />
+                </Grid>
+            </Border>
+            <Button Grid.Column="2"
+                    x:Name="SettingsButton"
+                    Text="⚙"
+                    TextColor="#6E6F75"
+                    FontSize="24"
+                    BackgroundColor="Transparent"
+                    WidthRequest="54"
+                    HeightRequest="54"
+                    HorizontalOptions="End"
+                    VerticalOptions="Start"
+                    Clicked="OnSettingsClicked" />
+        </Grid>
+
+        <!-- 2. Блок "Реверс" -->
+        <HorizontalStackLayout Grid.Row="1"
+                               Margin="0,40,0,0"
+                               Spacing="12"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Start">
+            <Button x:Name="ReverseButton"
+                    Text="РЕВЕРС"
+                    BackgroundColor="#2C2D33"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    WidthRequest="150"
+                    HeightRequest="46"
+                    CornerRadius="11"
+                    Clicked="OnReverseClicked" />
+            <Label x:Name="ReverseStatusLabel"
+                   Text="Норм."
+                   TextColor="#8A8B90"
+                   FontSize="13"
+                   VerticalTextAlignment="Center" />
+        </HorizontalStackLayout>
+
+        <!-- 3. Джойстик -->
+        <controls:JoystickView Grid.Row="2"
+                               x:Name="Joystick"
+                               ZoneChanged="OnJoystickZoneChanged"
+                               VerticalOptions="Center"
+                               HorizontalOptions="Center" />
+
+        <!-- 4. Подсказка под джойстиком -->
+        <Label Grid.Row="3"
+               Text="Нажимайте и двигайте"
+               TextColor="#6E6F75"
+               FontSize="13"
+               HorizontalTextAlignment="Center"
+               Margin="0,16,0,0" />
+
+        <!-- 5. Нижняя карточка статуса -->
+        <Border Grid.Row="4"
+                BackgroundColor="#1B1C21"
+                StrokeShape="RoundRectangle 16,16,0,0"
+                Stroke="Transparent"
+                StrokeThickness="0"
+                Padding="16,14"
+                Margin="0">
+
+            <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+                  RowSpacing="8">
+
+                <!-- Строка 0: Лог джойстика -->
+                <Label x:Name="JoystickLogLabel"
+                       Grid.Row="0"
+                       Text="Зона: —"
+                       TextColor="#6E6F75"
+                       FontSize="12" />
+
+                <!-- Строка 1: Авто-подключение -->
+                <Label x:Name="AutoConnectLabel"
+                       Grid.Row="1"
+                       Text="Авто-подключение..."
+                       TextColor="#6E6F75"
+                       FontSize="12"
+                       IsVisible="False" />
+
+                <!-- Строка 2: PLC Controller + IP -->
+                <Grid Grid.Row="2"
+                      ColumnDefinitions="*,Auto">
+                    <Label Grid.Column="0"
+                           Text="PLC Controller"
+                           TextColor="White"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           VerticalTextAlignment="Center" />
+                    <Label Grid.Column="1"
+                           x:Name="IpLabel"
+                           Text=""
+                           TextColor="#6E6F75"
+                           FontSize="13"
+                           VerticalTextAlignment="Center" />
+                </Grid>
+
+                <!-- Строка 3: Статус (кружок + текст) -->
+                <HorizontalStackLayout Grid.Row="3"
+                                       Spacing="8">
+                    <Ellipse x:Name="StatusIndicator"
+                             WidthRequest="10" HeightRequest="10"
+                             Fill="#E0524F" />
+                    <Label x:Name="StatusText"
+                           Text="Не подключено"
+                           TextColor="#B5B6BA"
+                           FontSize="13"
+                           VerticalTextAlignment="Center" />
+                </HorizontalStackLayout>
+
+                <!-- Строка 4: Кнопки -->
+                <Grid Grid.Row="4"
+                      ColumnDefinitions="*,*"
+                      ColumnSpacing="12">
+                    <Button Grid.Column="0"
+                            x:Name="ConnectButton"
+                            Text="Подключиться"
+                            BackgroundColor="#3FBE6E"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="15"
+                            HeightRequest="48"
+                            CornerRadius="11"
+                            Clicked="OnConnectClicked" />
+                    <Button Grid.Column="1"
+                            x:Name="StopButton"
+                            Text="СТОП"
+                            BackgroundColor="#E0524F"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="15"
+                            HeightRequest="48"
+                            CornerRadius="11"
+                            Clicked="OnStopClicked" />
+                </Grid>
+
+            </Grid>
+        </Border>
+
+    </Grid>
+
+</ContentPage>
