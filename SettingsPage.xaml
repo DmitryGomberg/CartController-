@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PlkControl.SettingsPage"
+             Title="Настройки"
+             BackgroundColor="#141519">
+
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto" Padding="20" RowSpacing="16">
+
+            <!-- Заголовок -->
+            <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+                <Label Grid.Column="0"
+                       Text="Настройки"
+                       TextColor="White"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       VerticalTextAlignment="Center" />
+                <Button Grid.Column="1"
+                        x:Name="BackButton"
+                        Text="Готово"
+                        BackgroundColor="#2BC7B0"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        FontSize="14"
+                        HeightRequest="40"
+                        WidthRequest="90"
+                        CornerRadius="10"
+                        Clicked="OnBackClicked" />
+            </Grid>
+
+            <!-- Поля настроек -->
+            <VerticalStackLayout Grid.Row="1" Spacing="16">
+
+                <!-- Подключение -->
+                <Border BackgroundColor="#1B1C21"
+                        StrokeShape="RoundRectangle 12"
+                        Stroke="Transparent"
+                        Padding="16"
+                        VerticalOptions="Start">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Подключение"
+                               TextColor="#2BC7B0"
+                               FontSize="14"
+                               FontAttributes="Bold" />
+
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                            <Label Grid.Column="0" Text="IP адрес"
+                                   TextColor="#B5B6BA" FontSize="13"
+                                   VerticalTextAlignment="Center" WidthRequest="100" />
+                            <Entry Grid.Column="1" x:Name="HostEntry"
+                                   TextColor="White" BackgroundColor="#2C2D33"
+                                   PlaceholderColor="#6E6F75" FontSize="14"
+                                   ClearButtonVisibility="WhileEditing" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                            <Label Grid.Column="0" Text="Порт"
+                                   TextColor="#B5B6BA" FontSize="13"
+                                   VerticalTextAlignment="Center" WidthRequest="100" />
+                            <Entry Grid.Column="1" x:Name="PortEntry"
+                                   TextColor="White" BackgroundColor="#2C2D33"
+                                   PlaceholderColor="#6E6F75" FontSize="14"
+                                   Keyboard="Numeric" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                            <Label Grid.Column="0" Text="Unit ID"
+                                   TextColor="#B5B6BA" FontSize="13"
+                                   VerticalTextAlignment="Center" WidthRequest="100" />
+                            <Entry Grid.Column="1" x:Name="UnitIdEntry"
+                                   TextColor="White" BackgroundColor="#2C2D33"
+                                   PlaceholderColor="#6E6F75" FontSize="14"
+                                   Keyboard="Numeric" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                            <Label Grid.Column="0" Text="Таймаут, мс"
+                                   TextColor="#B5B6BA" FontSize="13"
+                                   VerticalTextAlignment="Center" WidthRequest="100" />
+                            <Entry Grid.Column="1" x:Name="TimeoutEntry"
+                                   TextColor="White" BackgroundColor="#2C2D33"
+                                   PlaceholderColor="#6E6F75" FontSize="14"
+                                   Keyboard="Numeric" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Регистры -->
+                <Border BackgroundColor="#1B1C21"
+                        StrokeShape="RoundRectangle 12"
+                        Stroke="Transparent"
+                        Padding="16"
+                        VerticalOptions="Start">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Регистры Modbus"
+                               TextColor="#2BC7B0"
+                               FontSize="14"
+                               FontAttributes="Bold" />
+
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                            <Label Grid.Column="0" Text="Left"
+                                   TextColor="#B5B6BA" FontSize="13"
+                                   VerticalTextAlignment="Center" WidthRequest="100" />
+                            <Entry Grid.Column="1" x:Name="LeftEntry"
+                                   TextColor="White" BackgroundColor="#2C2D33"
+                                   PlaceholderColor="#6E6F75" FontSize="14"
+                                   Keyboard="Numeric" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                            <Label Grid.Column="0" Text="TurnLeft"
+                                   TextColor="#B5B6BA" FontSize="13"
+                                   VerticalTextAlignment="Center" WidthRequest="100" />
+                            <Entry Grid.Column="1" x:Name="TurnLeftEntry"
+                                   TextColor="White" BackgroundColor="#2C2D33"
+                                   PlaceholderColor="#6E6F75" FontSize="14"
+                                   Keyboard="Numeric" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                            <Label Grid.Column="0" Text="TurnRight"
+                                   TextColor="#B5B6BA" FontSize="13"
+                                   VerticalTextAlignment="Center" WidthRequest="100" />
+                            <Entry Grid.Column="1" x:Name="TurnRightEntry"
+                                   TextColor="White" BackgroundColor="#2C2D33"
+                                   PlaceholderColor="#6E6F75" FontSize="14"
+                                   Keyboard="Numeric" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                            <Label Grid.Column="0" Text="TurnRightSlow"
+                                   TextColor="#B5B6BA" FontSize="13"
+                                   VerticalTextAlignment="Center" WidthRequest="100" />
+                            <Entry Grid.Column="1" x:Name="TurnRightSlowEntry"
+                                   TextColor="White" BackgroundColor="#2C2D33"
+                                   PlaceholderColor="#6E6F75" FontSize="14"
+                                   Keyboard="Numeric" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                            <Label Grid.Column="0" Text="TurnLeftSlow"
+                                   TextColor="#B5B6BA" FontSize="13"
+                                   VerticalTextAlignment="Center" WidthRequest="100" />
+                            <Entry Grid.Column="1" x:Name="TurnLeftSlowEntry"
+                                   TextColor="White" BackgroundColor="#2C2D33"
+                                   PlaceholderColor="#6E6F75" FontSize="14"
+                                   Keyboard="Numeric" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                            <Label Grid.Column="0" Text="Right"
+                                   TextColor="#B5B6BA" FontSize="13"
+                                   VerticalTextAlignment="Center" WidthRequest="100" />
+                            <Entry Grid.Column="1" x:Name="RightEntry"
+                                   TextColor="White" BackgroundColor="#2C2D33"
+                                   PlaceholderColor="#6E6F75" FontSize="14"
+                                   Keyboard="Numeric" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                            <Label Grid.Column="0" Text="Reverse"
+                                   TextColor="#B5B6BA" FontSize="13"
+                                   VerticalTextAlignment="Center" WidthRequest="100" />
+                            <Entry Grid.Column="1" x:Name="ReverseEntry"
+                                   TextColor="White" BackgroundColor="#2C2D33"
+                                   PlaceholderColor="#6E6F75" FontSize="14"
+                                   Keyboard="Numeric" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Сброс -->
+                <Button x:Name="ResetButton"
+                        Text="Сбросить к заводским"
+                        BackgroundColor="#2C2D33"
+                        TextColor="#E0524F"
+                        FontSize="14"
+                        HeightRequest="44"
+                        CornerRadius="10"
+                        Clicked="OnResetClicked" />
+
+            </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
+
+</ContentPage>
