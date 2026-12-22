@@ -180,6 +180,38 @@
                         CornerRadius="10"
                         Clicked="OnResetClicked" />
 
+                <!-- ClickHouse логирование -->
+                <Border BackgroundColor="#1B1C21"
+                        StrokeShape="RoundRectangle 12"
+                        Stroke="Transparent"
+                        Padding="16"
+                        VerticalOptions="Start">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="ClickHouse логирование"
+                               TextColor="#2BC7B0"
+                               FontSize="14"
+                               FontAttributes="Bold" />
+
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                            <Label Grid.Column="0" Text="URL"
+                                   TextColor="#B5B6BA" FontSize="13"
+                                   VerticalTextAlignment="Center" WidthRequest="100" />
+                            <Entry Grid.Column="1" x:Name="ChUrlEntry"
+                                   TextColor="White" BackgroundColor="#2C2D33"
+                                   PlaceholderColor="#6E6F75" FontSize="14"
+                                   Keyboard="Text" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                            <Label Grid.Column="0" Text="Включить логи"
+                                   TextColor="#B5B6BA" FontSize="13"
+                                   VerticalTextAlignment="Center" WidthRequest="100" />
+                            <CheckBox Grid.Column="1" x:Name="ChEnabledCheck"
+                                      Color="#2BC7B0" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
             </VerticalStackLayout>
         </Grid>
     </ScrollView>

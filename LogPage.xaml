@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PlkControl.LogPage"
+             Title="Логи">
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="12" RowSpacing="8">
+
+        <Entry x:Name="UrlEntry"
+               Grid.Row="0"
+               Placeholder="http://10.0.2.2:8123"
+               Keyboard="Url" />
+
+        <FlexLayout Grid.Row="1" Wrap="Wrap" JustifyContent="Start">
+            <Button Text="Проверить соединение" Clicked="OnTestClicked" Margin="0,0,8,4" />
+            <Button Text="Копировать" Clicked="OnCopyClicked" Margin="0,0,8,4" />
+            <Button Text="Очистить" Clicked="OnClearClicked" Margin="0,0,8,4" />
+        </FlexLayout>
+
+        <Label x:Name="StatsLabel" Grid.Row="2" FontAttributes="Bold" />
+
+        <ScrollView Grid.Row="3">
+            <Label x:Name="LogLabel" FontSize="11" LineBreakMode="WordWrap" />
+        </ScrollView>
+    </Grid>
+</ContentPage>

@@ -9,7 +9,7 @@
           RowSpacing="0"
           Padding="0">
 
-        <!-- 1. Логотип -->
+        <!-- Логотип -->
         <Grid Grid.Row="0"
               Margin="0,40,0,0"
               ColumnDefinitions="*,Auto,*"
@@ -42,6 +42,18 @@
                     HorizontalOptions="End"
                     VerticalOptions="Start"
                     Clicked="OnSettingsClicked" />
+            <Button Grid.Column="2"
+                    x:Name="LogsButton"
+                    Text="Log"
+                    TextColor="#6E6F75"
+                    FontSize="24"
+                    BackgroundColor="Transparent"
+                    WidthRequest="54"
+                    HeightRequest="54"
+                    HorizontalOptions="End"
+                    VerticalOptions="Start"
+                    Margin="0,0,60,0"
+                    Clicked="OnLogsClicked" />
         </Grid>
 
         <!-- 2. Блок "Реверс" -->

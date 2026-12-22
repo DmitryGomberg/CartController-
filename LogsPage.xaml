@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PlkControl.LogsPage"
+             Title="Логи ClickHouse"
+             BackgroundColor="#141519">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="16" Padding="20">
+
+            <!-- Заголовок -->
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Grid.Column="0"
+                       Text="Логи ClickHouse"
+                       TextColor="White"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       VerticalTextAlignment="Center" />
+                <Button Grid.Column="1"
+                        x:Name="BackButton"
+                        Text="Назад"
+                        BackgroundColor="#2BC7B0"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        FontSize="14"
+                        HeightRequest="40"
+                        WidthRequest="90"
+                        CornerRadius="10"
+                        Clicked="OnBackClicked" />
+            </Grid>
+
+            <!-- Панель управления -->
+            <Border BackgroundColor="#1B1C21"
+                    StrokeShape="RoundRectangle 12"
+                    Stroke="Transparent"
+                    Padding="16">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Настройки запроса"
+                           TextColor="#2BC7B0"
+                           FontSize="14"
+                           FontAttributes="Bold" />
+
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                        <Label Grid.Column="0" Text="URL ClickHouse"
+                               TextColor="#B5B6BA" FontSize="13"
+                               VerticalTextAlignment="Center" WidthRequest="130" />
+                        <Entry Grid.Column="1" x:Name="UrlEntry"
+                               TextColor="White" BackgroundColor="#2C2D33"
+                               PlaceholderColor="#6E6F75" FontSize="14"
+                               Keyboard="Text" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                        <Label Grid.Column="0" Text="Лимит"
+                               TextColor="#B5B6BA" FontSize="13"
+                               VerticalTextAlignment="Center" WidthRequest="130" />
+                        <Entry Grid.Column="1" x:Name="LimitEntry"
+                               TextColor="White" BackgroundColor="#2C2D33"
+                               PlaceholderColor="#6E6F75" FontSize="14"
+                               Keyboard="Numeric"
+                               Text="50" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <Button Grid.Column="0"
+                                x:Name="RefreshButton"
+                                Text="🔄 Обновить"
+                                BackgroundColor="#3FBE6E"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                FontSize="14"
+                                HeightRequest="44"
+                                CornerRadius="10"
+                                Clicked="OnRefreshClicked" />
+                        <ActivityIndicator Grid.Column="1"
+                                           x:Name="LoadingIndicator"
+                                           Color="#2BC7B0"
+                                           IsVisible="False" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Статистика -->
+            <Border BackgroundColor="#1B1C21"
+                    StrokeShape="RoundRectangle 12"
+                    Stroke="Transparent"
+                    Padding="16"
+                    x:Name="StatsBorder"
+                    IsVisible="False">
+                <VerticalStackLayout Spacing="8">
+                    <Label x:Name="StatsLabel"
+                           TextColor="#B5B6BA"
+                           FontSize="13" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Таблица логов -->
+            <Border BackgroundColor="#1B1C21"
+                    StrokeShape="RoundRectangle 12"
+                    Stroke="Transparent"
+                    Padding="16"
+                    x:Name="LogsBorder"
+                    IsVisible="False">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Последние события"
+                           TextColor="#2BC7B0"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           Margin="0,0,0,8" />
+                    <CollectionView x:Name="LogsCollection"
+                                    SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Border BackgroundColor="#2C2D33"
+                                        StrokeShape="RoundRectangle 8"
+                                        Stroke="Transparent"
+                                        Padding="12"
+                                        Margin="0,4">
+                                    <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="12">
+                                        <Label Grid.Column="0"
+                                               Text="{Binding EventDateTime, StringFormat='{0:HH:mm:ss}'}"
+                                               TextColor="#8A8B90"
+                                               FontSize="12"
+                                               FontFamily="monospace"
+                                               VerticalTextAlignment="Center" />
+                                        <Border Grid.Column="1"
+                                                BackgroundColor="{Binding TypeColor}"
+                                                StrokeShape="RoundRectangle 4"
+                                                Padding="6,2"
+                                                WidthRequest="80"
+                                                HorizontalOptions="Start">
+                                            <Label Text="{Binding EventType}"
+                                                   TextColor="White"
+                                                   FontSize="11"
+                                                   FontAttributes="Bold"
+                                                   HorizontalTextAlignment="Center" />
+                                        </Border>
+                                        <Label Grid.Column="2"
+                                               Text="{Binding DisplayText}"
+                                               TextColor="White"
+                                               FontSize="13"
+                                               VerticalTextAlignment="Center"
+                                               LineBreakMode="TailTruncation" />
+                                        <Label Grid.Column="3"
+                                               Text="{Binding Mode}"
+                                               TextColor="#6E6F75"
+                                               FontSize="11"
+                                               VerticalTextAlignment="Center" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Ошибка -->
+            <Border BackgroundColor="#1B1C21"
+                    StrokeShape="RoundRectangle 12"
+                    Stroke="#E0524F"
+                    StrokeThickness="1"
+                    Padding="16"
+                    x:Name="ErrorBorder"
+                    IsVisible="False">
+                <Label x:Name="ErrorLabel"
+                       TextColor="#E0524F"
+                       FontSize="13" />
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -28,3 +28,8 @@ task_for_agent.md
 **/apks/
 **/*.aab
 **/*.apk
+
+# Docker / Dashboard
+dashboard/node_modules/
+dashboard/dist/
+clickhouse_data/

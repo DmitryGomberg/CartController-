@@ -24,6 +24,9 @@ public partial class SettingsPage : ContentPage
         TurnLeftSlowEntry.Text = ModbusRegisters.TurnLeftSlow.ToString();
         RightEntry.Text = ModbusRegisters.Right.ToString();
         ReverseEntry.Text = ModbusRegisters.Reverse.ToString();
+
+        ChUrlEntry.Text = ClickHouseSettings.Url;
+        ChEnabledCheck.IsChecked = ClickHouseSettings.Enabled;
     }
 
     private void SaveSettings()
@@ -40,6 +43,9 @@ public partial class SettingsPage : ContentPage
         ModbusRegisters.TurnLeftSlow = ushort.TryParse(TurnLeftSlowEntry.Text, out v) ? v : (ushort)4102;
         ModbusRegisters.Right = ushort.TryParse(RightEntry.Text, out v) ? v : (ushort)4100;
         ModbusRegisters.Reverse = ushort.TryParse(ReverseEntry.Text, out v) ? v : (ushort)4099;
+
+        ClickHouseSettings.Url = ChUrlEntry.Text?.Trim() ?? "http://192.168.137.1:8123";
+        ClickHouseSettings.Enabled = ChEnabledCheck.IsChecked;
     }
 
     private void OnBackClicked(object? sender, EventArgs e)

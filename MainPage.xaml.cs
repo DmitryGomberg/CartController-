@@ -1,3 +1,4 @@
+using Microsoft.Extensions.DependencyInjection;
 using PlkControl.Constants;
 using PlkControl.Services;
 
@@ -6,14 +7,16 @@ namespace PlkControl;
 public partial class MainPage : ContentPage
 {
     private readonly PlkService _plkService;
+    private readonly IEventLogger _eventLogger;
     private bool _joystickLocked;
     private bool _autoReconnect = true;
     private CancellationTokenSource? _reconnectCts;
 
-    public MainPage(PlkService plkService)
+    public MainPage(PlkService plkService, IEventLogger eventLogger)
     {
         InitializeComponent();
         _plkService = plkService;
+        _eventLogger = eventLogger;
         _plkService.ConnectionStatusChanged += OnConnectionStatusChanged;
         _plkService.ReverseStateChanged += OnReverseStateChanged;
     }
@@ -35,9 +38,20 @@ public partial class MainPage : ContentPage
 
     private async Task TryConnectAsync()
     {
-        try { await _plkService.ConnectAsync(); }
+        try
+        {
+            await _eventLogger.LogAsync(new PlkEvent
+            {
+                EventType = EventType.Connect,
+                Mode = EventMode.Hand,
+                Host = ModbusConnectionSettings.Host
+            });
+            await _plkService.ConnectAsync();
+        }
         catch (Exception ex)
-        { System.Diagnostics.Debug.WriteLine($"Ошибка подключения к ПЛК: {ex.Message}"); }
+        {
+            System.Diagnostics.Debug.WriteLine($"Ошибка подключения к ПЛК: {ex.Message}");
+        }
     }
 
     private void StartAutoReconnect()
@@ -73,6 +87,11 @@ public partial class MainPage : ContentPage
         await Navigation.PushAsync(new SettingsPage());
     }
 
+    private async void OnLogsClicked(object? sender, EventArgs e)
+    {
+        await Navigation.PushAsync(Handler.MauiContext!.Services.GetRequiredService<LogsPage>());
+    }
+
     private async void OnJoystickZoneChanged(JoystickZone zone)
     {
         MainThread.BeginInvokeOnMainThread(() =>
@@ -91,14 +110,34 @@ public partial class MainPage : ContentPage
             };
         });
 
+        // Логируем зону сразу при смене в UI, независимо от состояния PLC
+        await _eventLogger.LogAsync(new PlkEvent
+        {
+            EventType = EventType.Zone,
+            Mode = EventMode.Hand,
+            Zone = zone.ToString()
+        });
+
         if (_joystickLocked) return;
-        try { await _plkService.SetZoneAsync(zone); }
+        try
+        {
+            await _plkService.SetZoneAsync(zone);
+        }
         catch (Exception ex)
         { System.Diagnostics.Debug.WriteLine($"Ошибка записи в ПЛК: {ex.Message}"); }
     }
 
     private async void OnReverseClicked(object? sender, EventArgs e)
     {
+        // Логируем реверс сразу при нажатии, независимо от состояния PLC
+        var newReverseState = !_plkService.ReverseState;
+        await _eventLogger.LogAsync(new PlkEvent
+        {
+            EventType = EventType.Reverse,
+            Mode = EventMode.Hand,
+            ReverseState = newReverseState
+        });
+
         try { await _plkService.ToggleReverseAsync(); }
         catch (Exception ex)
         { System.Diagnostics.Debug.WriteLine($"Ошибка переключения реверса: {ex.Message}"); }
@@ -120,8 +159,22 @@ public partial class MainPage : ContentPage
 
     private void OnConnectionStatusChanged(ConnectionStatus status)
     {
-        MainThread.BeginInvokeOnMainThread(() =>
+        MainThread.BeginInvokeOnMainThread(async () =>
         {
+            await _eventLogger.LogAsync(new PlkEvent
+            {
+                EventType = status switch
+                {
+                    ConnectionStatus.Connected => EventType.Connect,
+                    ConnectionStatus.Disconnected => EventType.Disconnect,
+                    ConnectionStatus.Error => EventType.Error,
+                    _ => EventType.Connect
+                },
+                Mode = EventMode.Hand,
+                ErrorMessage = status == ConnectionStatus.Error ? "Ошибка связи" : null,
+                Host = ModbusConnectionSettings.Host
+            });
+
             switch (status)
             {
                 case ConnectionStatus.Connected:

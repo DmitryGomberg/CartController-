@@ -15,4 +15,8 @@
         Route="SettingsPage"
         Shell.TabBarIsVisible="False" />
 
+    <ShellContent Title="Логи"
+              ContentTemplate="{DataTemplate local:LogPage}"
+              Route="LogPage" />
+
 </Shell>

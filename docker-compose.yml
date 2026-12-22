@@ -1,0 +1,43 @@
+services:
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.8
+    container_name: plk-clickhouse
+    ports:
+      - "8123:8123"
+      - "9000:9000"
+    environment:
+      # Разрешает пользователю default выполнять CREATE USER / GRANT в init.sql
+      - CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT=1
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+      - ./clickhouse/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - ./clickhouse/config.xml:/etc/clickhouse-server/config.d/custom.xml:ro
+    healthcheck:
+      test: ["CMD", "clickhouse-client", "--query", "SELECT 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+    restart: unless-stopped
+
+  dashboard:
+    build:
+      context: ./dashboard
+      dockerfile: Dockerfile
+    container_name: plk-dashboard
+    ports:
+      - "8080:80"
+    depends_on:
+      clickhouse:
+        condition: service_healthy
+    environment:
+      - VITE_CLICKHOUSE_URL=http://clickhouse:8123
+      - VITE_DATABASE=plk_control
+    restart: unless-stopped
+
+volumes:
+  clickhouse_data:

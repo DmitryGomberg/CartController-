@@ -61,6 +61,12 @@ npm install
 npm run dev
 ```
 
+### Тестовые данные для дашборда
+Для заполнения таблицы `plk_control.plk_cart_events` правдоподобными событиями за последние 90 дней (рабочие смены, пик днём, выходные тише, ошибки, пары connect/disconnect):
+```bash
+docker compose exec clickhouse clickhouse-client --multiquery < clickhouse/seed_demo.sql
+```
+
 ## Интерфейс пользователя (FPE)
 Приложение включает в себя:
 * Главный экран управления с круговым сенсорным джойстиком.
